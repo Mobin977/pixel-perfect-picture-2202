@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App architecture
+- Keep medicine parsing, local-day duplicate protection, and storage validation in browser-safe pure functions with rule tests; this separates safety rules from presentation.
+- Use browser speech APIs only in event handlers and effects, and load on-device state after hydration; this keeps SSR stable without introducing server services.
+- Treat reminders as user-tested, in-page simulations with persisted snooze timestamps; browsers cannot reliably alarm from a closed page.
